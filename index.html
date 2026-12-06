@@ -18,11 +18,11 @@
     h2 { margin-top: 0; text-align: center; color: #ff69b4; }
     .group { margin-bottom: 16px; }
     label { display: block; margin-bottom: 6px; font-size: 14px; color: #ccc; }
-    input {
+    input, select {
       width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid #333;
       background: #16161e; color: #fff; font-size: 15px; outline: none;
     }
-    input:focus { border-color: #ff69b4; }
+    input:focus, select:focus { border-color: #ff69b4; }
     button {
       width: 100%; padding: 12px; border: none; border-radius: 8px;
       background: #ff69b4; color: #0d0d12; font-weight: bold; font-size: 16px;
@@ -46,6 +46,17 @@
         <input type="text" id="fullname" required placeholder="กรอกชื่อ-นามสกุล">
       </div>
       <div class="group">
+        <label>เพศ</label>
+        <select id="gender" required>
+          <option value="" disabled selected>-- เลือกเพศ --</option>
+          <option value="ชาย">ชาย</option>
+          <option value="หญิง">หญิง</option>
+          <option value="ตุ๊ด">ตุ๊ด</option>
+          <option value="เกย์">เกย์</option>
+          <option value="ทอม">ทอม</option>
+        </select>
+      </div>
+      <div class="group">
         <label>เบอร์โทร</label>
         <input type="tel" id="phone" required placeholder="เช่น 0812345678" pattern="[0-9]{9,10}">
       </div>
@@ -59,7 +70,7 @@
   </div>
 
   <script>
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwHibepMqDg01tRiGg0FP4tJbJo5Iru9_dP71RFDsS1hHUwXxE4k1DIR0CHIgU8hIoK/exec";
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxcb1Y5H8yrok0Sfi08XS79Zlz2XHWnXI8NimGhTmoq9mSesv78czpbGfmuuTpWw9xU/exec";
     const form = document.getElementById("friendForm");
     const btn = document.getElementById("submitBtn");
     const statusText = document.getElementById("status");
@@ -73,6 +84,7 @@
       const payload = {
         nickname: document.getElementById("nickname").value.trim(),
         fullname: document.getElementById("fullname").value.trim(),
+        gender: document.getElementById("gender").value,
         phone: document.getElementById("phone").value.trim(),
         age: document.getElementById("age").value.trim()
       };
